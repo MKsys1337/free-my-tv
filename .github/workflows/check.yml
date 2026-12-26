@@ -18,7 +18,7 @@ concurrency:
 jobs:
   android:
     name: Google TV app
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     steps:
       - uses: actions/checkout@v7
       # The JDK and SDK the README asks for, not whatever the runner image has (build.sh takes the newest it finds,
@@ -37,7 +37,7 @@ jobs:
 
   web:
     name: Translations, LG and Samsung
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     steps:
       - uses: actions/checkout@v7
       - run: tools/check.sh web
